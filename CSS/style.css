@@ -1,0 +1,127 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Arial", sans-serif;
+    font-weight: bold;
+}
+
+body {
+    background: #f1f1f1;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#check {
+    display: none;
+}
+
+.show-btn {
+    padding: 12px 28px;
+    background: #2980b9;
+    color: #fff;
+    font-size: 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.show-btn:hover {
+    background: #216a96;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+.card-alert {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.95);
+    background: #fff;
+    width: 90%;
+    max-width: 420px;
+    padding: 30px 25px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s ease;
+    z-index: 10;
+}
+
+.card-alert .icon {
+    height: 90px;
+    width: 90px;
+    border: 3px solid #f23b26;
+    border-radius: 50%;
+    color: #f23b26;
+    font-size: 40px;
+    line-height: 85px;
+    margin: 0 auto 15px;
+}
+
+.card-alert h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.card-alert p {
+    font-size: 15px;
+    color: #555;
+}
+
+.actions {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.actions label {
+    padding: 12px 22px;
+    border-radius: 6px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.actions .confirm {
+    background: #f23b26;
+}
+
+.actions .confirm:hover {
+    background: #d9210d;
+}
+
+.actions .cancel {
+    background: #2980b9;
+}
+
+.actions .cancel:hover {
+    background: #216a96;
+}
+
+#check:checked~.overlay {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#check:checked~.card-alert {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
+}
